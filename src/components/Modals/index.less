@@ -1,0 +1,141 @@
+// @import '~antd/es/style/themes/default.less';
+
+// Variables
+@gray: #fafafa;
+
+.fullscreen-modal {
+  padding: 0;
+
+  .ant-modal-content {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .ant-modal-header {
+    background-color: @gray;
+    border-bottom: none;
+    border-left: 12px solid @primary-color;
+  }
+
+  .modal_header {
+    .top-row {
+      display: grid;
+      grid-gap: 8px;
+      grid-template-columns: 1fr auto auto;
+      align-items: center;
+
+      h3 {
+        margin: 0;
+        font-weight: 500;
+      }
+
+      p {
+        margin: 0;
+      }
+    }
+
+    .bottom-row {
+      display: grid;
+      grid-gap: 8px;
+      grid-template-columns: 1fr auto;
+      margin-top: 12px;
+
+      .ant-descriptions-item-label {
+        font-weight: 700;
+      }
+    }
+  }
+
+  // tabs-styles
+  .ant-modal-body {
+    height: 100%;
+    padding: 0;
+    overflow: hidden auto;
+
+    .ant-tabs {
+      height: 100%;
+    }
+
+    .ant-tabs-nav-wrap {
+      justify-content: flex-end;
+      padding-right: 24px;
+      background-color: @gray;
+      border-left: 12px solid @primary-color;
+    }
+
+    .ant-tabs-content-holder {
+      padding: 0 48px;
+      overflow: hidden auto;
+
+      .ant-card-head-title,
+      .ant-form-item-label > label {
+        font-weight: 700;
+      }
+    }
+
+    .ant-collapse-header {
+      padding: 8px 12px;
+      font-weight: bold;
+      border-bottom: 1px solid #f0f0f0 !important;
+    }
+
+    .ant-descriptions-item-label {
+      font-weight: bold;
+    }
+  }
+}
+
+// Classic Modal
+
+.classic_modal {
+  .ant-modal-header {
+    background-color: @gray;
+    border-bottom: none;
+    border-left: 12px solid @primary-color;
+  }
+  .modal_header {
+    button {
+      float: right;
+    }
+    h4 {
+      margin: 0;
+    }
+  }
+  .ant-modal-body {
+    height: 100%;
+    padding: 0;
+    overflow: hidden auto;
+
+    .ant-tabs {
+      height: 100%;
+    }
+
+    .ant-tabs-nav-wrap {
+      justify-content: flex-end;
+      padding-right: 24px;
+      background-color: @gray;
+      border-left: 12px solid @primary-color;
+    }
+
+    .ant-tabs-content-holder {
+      padding: 0 2px;
+      overflow: hidden auto;
+
+      .ant-card-head-title,
+      .ant-form-item-label > label {
+        font-weight: 700;
+      }
+    }
+
+    .ant-collapse-header {
+      padding: 8px 12px;
+      font-weight: bold;
+      border-bottom: 1px solid #f0f0f0 !important;
+    }
+
+    .ant-descriptions-item-label {
+      font-weight: bold;
+    }
+  }
+}

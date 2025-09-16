@@ -1,0 +1,95 @@
+@import '@/assets/fonts/fonts.less';
+
+// Variables for common colors and sizes
+@scrollbar-thumb-color: #B5B5B5;
+@scrollbar-track-color: #f1f1f1;
+@scrollbar-border-color: #B5B5B5;
+@svgColor: #744299;
+@font: 'Open Sans', sans-serif;
+
+
+// Mixin for WebKit scrollbar styling
+.webkit-scrollbar-mixin(@thumb-color, @track-color, @border-color) {
+  &::-webkit-scrollbar {
+    width: 4px;
+  }
+  &::-webkit-scrollbar-track {
+    border-radius: 6px;
+    border: 1px solid @border-color; 
+  }
+  &::-webkit-scrollbar-thumb {
+    background-color: @thumb-color;
+    border-radius: 6px;
+  }
+}
+
+.scrollableDiv{
+  height: 78vh;
+  overflow: auto;
+  padding: 0 16px;
+  padding: 1.5rem;
+  background-color: #fff;
+
+  // Applying WebKit specific mixin
+ .webkit-scrollbar-mixin(@scrollbar-thumb-color, @scrollbar-track-color, @scrollbar-border-color);
+
+  @supports (-moz-appearance:none) {
+    scrollbar-width: thin;
+    scrollbar-color: @scrollbar-thumb-color @scrollbar-track-color;
+  }
+
+  .sectionTitle {
+    color: #504C4C;
+    font: 700 14px/22px @font; 
+    text-transform: uppercase;
+    border-bottom: 2px solid #D9D9D9;
+    padding-bottom: 5px;
+    margin-bottom: 15px;
+  } 
+
+  .item_list{
+      display: flex;
+      align-items: flex-start;
+      border: none;
+    .notification_logo {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      fill: @svgColor;
+    }
+
+    .notification_title,
+    .notification_description {
+      color: #744299;
+      font: 400 14px/22px @font; /* Combined font properties */
+    }
+    .notification_date {
+      color: #828282;
+      font: 700 14px/22px @font;
+    }
+
+    
+    .read{
+      color: #504C4C !important;
+    }
+
+    .notification_title {
+      font-weight: 700;
+    }
+
+  
+  }
+
+
+
+
+}
+
+
+
+
+
+
+
+
+

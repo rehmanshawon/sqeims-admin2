@@ -1,0 +1,138 @@
+trigger:
+  branches:
+    include:
+      - main
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  - group: AWS_Credentials
+  - name: AWS_REGION
+    value: 'ap-southeast-3'
+  - name: ECR_REGISTRY
+    value: '617397697642.dkr.ecr.ap-southeast-3.amazonaws.com/smarteis-staging'
+  - name: IMAGE_NAME
+    value: 'smarteis-staging'
+  - name: CLUSTER_NAME
+    value: 'eks-erp-production'
+  - name: DEPLOYMENT_NAME
+    value: 'smartels-backend'
+  - name: NAMESPACE
+    value: 'staging-smarteis'
+
+steps:
+# Install Python for any Python-based tasks
+- task: UsePythonVersion@0
+  inputs:
+    versionSpec: '3.x'
+    addToPath: true
+
+# Install AWS CLI
+- script: |
+    sudo apt-get update
+    sudo apt-get install -y unzip
+    curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
+    unzip awscliv2.zip
+    sudo ./aws/install
+    aws --version
+  displayName: 'Install AWS CLI'
+
+# Configure AWS CLI with credentials from the pipeline
+- script: |
+    aws configure set aws_access_key_id $(AWS_ACCESS_KEY_ID)
+    aws configure set aws_secret_access_key $(AWS_SECRET_ACCESS_KEY)
+    aws configure set default.region $(AWS_REGION)
+  displayName: 'Configure AWS CLI'
+
+# Log in to AWS ECR
+- script: |
+    aws ecr get-login-password --region $(AWS_REGION) | docker login --username AWS --password-stdin $(ECR_REGISTRY)
+  displayName: 'Login to AWS ECR'
+
+# Build Docker image
+- script: |
+    docker build -t $(IMAGE_NAME) .
+  displayName: 'Build Docker image'
+
+# Tag Docker image
+- script: |
+    docker tag $(IMAGE_NAME):latest $(ECR_REGISTRY)/$(IMAGE_NAME):latest
+  displayName: 'Tag Docker image'
+
+# Push Docker image to AWS ECR
+- script: |
+    docker push $(ECR_REGISTRY)/$(IMAGE_NAME):latest
+  displayName: 'Push Docker image to AWS ECR'
+
+# Install kubectl
+- script: |
+    sudo curl -o kubectl https://amazon-eks.s3.ap-southeast-3.amazonaws.com/1.21.2/2021-07-05/bin/linux/amd64/kubectl
+    sudo chmod +x ./kubectl
+    sudo mv ./kubectl /usr/local/bin
+    kubectl version --client
+  displayName: 'Install kubectl'
+
+# Install AWS IAM Authenticator
+- script: |
+    sudo curl -o aws-iam-authenticator https://amazon-eks.s3.ap-southeast-3.amazonaws.com/1.18.9/2020-11-02/bin/linux/amd64/aws-iam-authenticator
+    sudo chmod +x ./aws-iam-authenticator
+    sudo mv ./aws-iam-authenticator /usr/local/bin
+    aws-iam-authenticator version
+  displayName: 'Install aws-iam-authenticator'
+
+# Configure kubectl to use EKS cluster
+- script: |
+    aws eks update-kubeconfig --region $(AWS_REGION) --name $(CLUSTER_NAME)
+    kubectl get svc
+  displayName: 'Configure kubectl for EKS'
+
+# Deploy the Docker image to the EKS cluster
+- script: |
+    kubectl set image deployment/$(DEPLOYMENT_NAME) $(DEPLOYMENT_NAME)=$(ECR_REGISTRY)/$(IMAGE_NAME):latest --namespace=$(NAMESPACE)
+  displayName: 'Deploy to EKS'
+
+# Archive build artifacts into a zip file
+- task: ArchiveFiles@2
+  inputs:
+    rootFolderOrFile: '$(Build.SourcesDirectory)'
+    includeRootFolder: false
+    archiveType: 'zip'
+    archiveFile: '$(Build.ArtifactStagingDirectory)/deployment.zip'
+    replaceExistingArchive: true
+  displayName: 'Create deployment zip file'
+
+# Copy build artifacts
+- task: CopyFiles@2
+  inputs:
+    SourceFolder: '$(Build.SourcesDirectory)'
+    Contents: '**/*'
+    TargetFolder: '$(Build.ArtifactStagingDirectory)'
+  displayName: 'Copy files to artifact staging directory'
+
+# Upload artifacts to S3
+- task: S3Upload@1
+  inputs:
+    awsCredentials: 'AWS_Credentials'
+    regionName: '$(AWS_REGION)'
+    bucketName: 'smarteis-mnrb'
+    sourceFolder: '$(Build.ArtifactStagingDirectory)'  # Make sure this folder contains files
+    targetFolder: '/1/'
+  displayName: 'Upload to S3'
+
+# Publish build artifacts
+- task: PublishBuildArtifacts@1
+  inputs:
+    PathtoPublish: '$(Build.ArtifactStagingDirectory)'
+    ArtifactName: 'drop'
+    publishLocation: 'Container'
+  displayName: 'Publish build artifacts'
+
+# Deploy with AWS CodeDeploy
+- task: AWSCodeDeploy@1
+  inputs:
+    awsCredentials: 'AWS_Credentials'
+    applicationName: 'my-app'
+    deploymentGroupName: 'my-deployment-group'
+    revisionBundle: '$(Build.ArtifactStagingDirectory)/deployment.zip'  # Ensure the zip file is in this path
+  displayName: 'Deploy with CodeDeploy'

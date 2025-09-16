@@ -1,0 +1,542 @@
+
+@import '@/assets/fonts/fonts.less';
+
+:root {
+  --font-family: @font;
+}
+
+@font: 'Open Sans', sans-serif;
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  color: #504C4C;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Open Sans',
+    'Noto Color Emoji';
+}
+
+.colorWeak {
+  filter: invert(80%);
+}
+
+.ant-layout {
+  min-height: 100vh;
+}
+
+.ant-pro-sider.ant-layout-sider.ant-pro-sider-fixed {
+  left: unset;
+}
+
+canvas {
+  display: block;
+}
+
+body {
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: #504C4C;
+}
+
+
+
+@media (max-width: 768px) {
+  .ant-table {
+    width: 100%;
+    overflow-x: auto;
+
+    &-thead>tr,
+    &-tbody>tr {
+
+      >th,
+      >td {
+        white-space: pre;
+
+        >span {
+          display: block;
+        }
+      }
+    }
+  }
+}
+
+.forgotPasswordSubTitle>div {
+  padding: 0 !important;
+  margin: 10px -50px;
+  font-size: 12px;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .forgotPasswordSubTitle>div {
+    margin: 10px 0px;
+  }
+}
+
+.smarteis_login_form .ant-tabs-tab.ant-tabs-tab-active .ant-tabs-tab-btn{
+  color: #237964;
+}
+.ant-tabs-tab.ant-tabs-tab-active,
+.smarteis_login_form .ant-tabs-tab.ant-tabs-tab-active{
+  padding: 0px 10px!important!important;
+}
+
+.ant-btn-primary {
+  background-color: #237964;
+}
+
+.ant-card .ant-card-head {
+  color: #504C4C;
+}
+
+
+.ant-btn-primary:not(:disabled):hover {
+  background-color: #1a5c4b;
+}
+
+.ant-btn-default:not(:disabled):hover {
+  color: #1a5c4b;
+  border-color: #1a5c4b;
+}
+
+
+.ant-pro-form-login-title {
+  text-transform: uppercase;
+  color: #237964;
+  font: 700 20px/21px; 
+  margin-left: 15px;
+  margin-top: 3rem;
+  margin-bottom: 0px;
+}
+
+.ant-pro-layout .ant-layout-header.ant-pro-layout-header {
+  box-shadow: 0px 7px 12px -9px #237964;
+}
+
+.ant-pro-layout-header-header {
+  border-color: #237964;
+}
+
+.ant-pro-table-search {
+  background: #2479641a;
+}
+
+.ant-menu-light .ant-menu-item-selected {
+  color: #237964;
+}
+
+.ant-menu-light .ant-menu-item-selected {
+  background-color: rgb(36 121 100 / 11%);
+}
+
+.ant-pro-query-filter .ant-pro-query-filter {
+  padding: 0px;
+}
+
+.ant-divider-inner-text {
+  color: #237964;
+}
+
+.ant-btn-link {
+  color: #247964;
+}
+
+.ant-pro-page-container-children-content {
+  padding-inline: 20px;
+}
+
+.ant-modal .ant-modal-content {
+  background-color: #ffffff;
+}
+
+.ant-modal .ant-modal-header {
+  background-color: transparent;
+}
+
+.ant-modal .ant-modal-close svg {
+  color: #1a6e6a;
+  height: 25px;
+  width: 25px;
+}
+
+.ant-divider .ant-divider-horizontal .ant-divider-with-text-left .ant-divider-with-text {
+  margin: 8px 0 !important;
+}
+
+//spin loader css
+.example {
+  text-align: center;
+  border-radius: 4px;
+}
+
+.gutter-box {
+  padding: 8px 0;
+  background: #00a0e9;
+}
+
+.ant-steps.ant-steps-vertical>.ant-steps-item .ant-steps-item-content {
+  min-height: 30px;
+}
+
+.ant-steps .ant-steps-item-wait .ant-steps-item-icon,
+.ant-steps .ant-steps-item-icon {
+  width: 24px;
+  height: 24px;
+  line-height: 24px;
+}
+
+.ant-steps .ant-steps-item-wait .ant-steps-item-icon .ant-steps-icon {
+  font-size: 12px;
+}
+
+.ant-pro-page-container-children-container {
+  padding-block: 0;
+  padding: 5px 15px;
+}
+
+.ant-pro-global-footer {
+  margin-block-start: 16px;
+}
+
+.boldOnHover:hover {
+  font-weight: bold;
+}
+
+.invoiceViewValidStatusContainer {
+  border-left: 8px solid #77E4C7;
+  /* Adjust color and width as needed */
+  min-height: 50px;
+  padding: 10px;
+  /* Optional: Add padding for better visual appearance */
+  margin-bottom: 10px;
+}
+
+.invoiceViewPassedStatusContainer {
+  border-left: 8px solid #4FA5FF;
+  /* Adjust color and width as needed */
+  min-height: 50px;
+  padding: 10px;
+  /* Optional: Add padding for better visual appearance */
+  margin-bottom: 10px;
+}
+
+.invoiceViewFailedStatusContainer {
+  border-left: 8px solid #FF9900;
+  /* Adjust color and width as needed */
+  min-height: 50px;
+  padding: 10px;
+  /* Optional: Add padding for better visual appearance */
+  margin-bottom: 10px;
+}
+
+.invoiceViewInProgressStatusContainer {
+  border-left: 8px solid #FFC93D;
+  /* Adjust color and width as needed */
+  min-height: 50px;
+  padding: 10px;
+  /* Optional: Add padding for better visual appearance */
+  margin-bottom: 10px;
+}
+
+.invoiceViewAcceptedStatusContainer {
+  border-left: 8px solid #744299;
+  /* Adjust color and width as needed */
+  min-height: 50px;
+  padding: 10px;
+  /* Optional: Add padding for better visual appearance */
+  margin-bottom: 10px;
+}
+
+.invoiceViewInValidStatusContainer {
+  border-left: 8px solid #F6514D;
+  /* Adjust color and width as needed */
+  min-height: 50px;
+  padding: 10px;
+  /* Optional: Add padding for better visual appearance */
+  margin-bottom: 10px;
+}
+
+
+.invoiceViewCancelStatusContainer {
+  border-left: 8px solid #504C4C;
+  /* Adjust color and width as needed */
+  min-height: 50px;
+  padding: 10px;
+  /* Optional: Add padding for better visual appearance */
+  margin-bottom: 10px;
+}
+
+.invoiceViewRejectedStatusContainer {
+  border-left: 8px solid #888888;
+  /* Adjust color and width as needed */
+  min-height: 50px;
+  padding: 10px;
+  /* Optional: Add padding for better visual appearance */
+  margin-bottom: 10px;
+}
+
+.invoiceTableData {
+  color: #504c4c;
+  text-transform: "capitalize";
+ 
+}
+
+
+.ant-tabs .ant-tabs-tab+.ant-tabs-tab {
+  // width: 110px !important;
+  margin-left: 0px !important;
+  justify-content: center;
+  padding: 0px 10px!important;
+}
+
+.ant-tabs-tab {
+  // width: 110px !important;
+  justify-content: center;
+}
+
+.ant-tabs .ant-tabs-tab:hover {
+  color: #1a5c4b;
+}
+
+.invoice-details th {
+  font-weight: 700 !important;
+  background-color: white !important;
+}
+
+.sqTableToolbar>.ant-pro-table-list-toolbar-container {
+  padding-block: 0px;
+  border-bottom: 2px solid #d9d9d9;
+  margin-bottom: 8px;
+}
+
+.sqTableToolbar .ant-tabs-tab, .ant-tabs-tab {
+  white-space: normal;
+  // min-width: 157px;
+  padding: 0px 10px!important;
+}
+.sqTableToolbar .ant-pro-table-list-toolbar-right{
+  flex: 3;
+}
+.sqTableToolbar .ant-tabs .ant-tabs-tab+.ant-tabs-tab{
+  text-align: center;
+  padding: 0px 5px!important;
+  width: 110px;
+}
+
+.sqTableToolbar .ant-pro-table-list-toolbar-left{
+  flex: 7;
+}
+
+.sqBtnReset {
+  height: 40px;
+  width: 110px;
+  border: 2px solid #2c7E68;
+  font-weight: 700;
+  border-radius: 8px;
+  padding: 8px 16px;
+  color: #2C7E68;
+}
+
+.ant-pro-page-container .ant-pro-page-container-warp-page-header {
+  padding-inline-start: 20;
+  padding-inline-end: 20;
+  padding: 0px 13px;
+  margin: 0px;
+  margin-top: .5rem;
+}
+.sqTableHeader {
+  border-radius: 8px;
+}
+
+.sqHomeCard {
+  min-width: 220px;
+  max-width: 220px;
+  height: 100px;
+  padding: 13px 0px 0px 10px;
+}
+
+.sqHomeWelcomeTextContainer {
+  padding: 13px 0px 0px;
+}
+
+.sqPageHeader {
+  font-weight: 400;
+  padding-bottom: 0px;
+  padding-top: 0px;
+  padding-block: 0px;
+}
+
+.SQInvRecCard {
+  height: 280px;
+}
+
+.sqDashboardPageHeader {
+  font-size: 16px;
+  font-weight: 700;
+  color: #504C4C;
+}
+
+.sqDashboardPageSubHeader {
+  text-align: right;
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 700;
+  color: #828282;
+}
+
+.invoice-error .ant-list-item {
+  list-style-type: disc;
+}
+
+.ant-collapse-header {
+  background-color: #fafafa;
+  border-radius: 10px;
+  box-shadow: 0px 3px 13px -3px #eee;
+  margin-bottom: 10px;
+}
+
+.errorListContainer .ant-list-header {
+  border: none;
+}
+
+.ant-list .ant-spin-container .ant-list-items .errorListItem {
+  border: none;
+  padding: 0px 16px;
+}
+
+.sqAuditLogTitle {
+  padding-top: 15px;
+  text-align: left;
+  color: #504c4c;
+  font-size: 16;
+  font-weight: 700;
+}
+.sqAuditLogSubTitle {
+  text-align: left;
+  color: #504c4c;
+  font-size: 12;
+  font-weight: 600;
+  padding-bottom:10px;
+}
+.sqAuditLogAttempt {
+  color: #504C4C !important;
+  font-size: 14;
+  font-weight: 700;
+  background-color: #EDEDED;
+  border: none;
+  height: 32px;
+  padding: 5px 8px 5px 8px;
+}
+
+.sqAuditLogButton{
+  border-radius: 8;
+  border: 2px #2C7E68 solid;
+  color: #2C7E68; 
+  font-size: 16px; 
+  padding: 8px;
+  width: 134px; 
+  height: 40px;
+}
+
+.ant-btn-primary:not(:disabled):not(.ant-btn-disabled):hover{
+  background-color: #1e5748;
+}
+
+.sqAuditLogShow .ant-steps-item-icon .ant-steps-icon {
+  top: 0.5px;
+}
+.sqAuditLogShow.ant-steps-vertical >.ant-steps-item .ant-steps-item-title   {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.sqAuditLogShow .ant-steps-item-subtitle   {
+  color: #504c4c !important;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.sqUserListFilter {
+  margin-block-end: 0px !important;
+  margin-bottom: 0px;
+  overflow: auto;
+}
+
+.sqInvoiceListFilter .ant-pro-query-filter{
+  padding-left: 0px;
+  padding-right: 0px;
+}
+
+.sqUserListFilter .ant-pro-query-filter {
+  padding-bottom: 0px;
+}
+
+.sqUserListFilter :where(.css-dev-only-do-not-override-utl9wx).ant-space {
+  display: ruby-text;
+}
+
+
+.custom-header-table .ant-table-thead >tr>th {
+  color: #504C4C;
+}
+
+.custom-text-size{
+  height:40px;
+  font-weight: bold;
+  padding-top: 8px;
+}
+.custom-header-table .ant-table-tbody>tr>td {
+  color: #504C4C;
+}
+
+.invoice-list .ant-pro-query-filter-row {
+  padding-bottom: 15px;
+  padding-right: 40px;
+  overflow: auto;
+}
+.ant-pro-base-menu-inline-icon {
+  width: 24px; 
+}
+
+.ant-select-selection-item {
+  background-color: transparent !important;
+}
+
+.ant-input-group-wrapper.ant-input-search {
+  width: 240px !important;
+}
+
+.ant-page-header-heading .ant-page-header-heading-title{
+  color: #2C7E68;
+  font-family: @font;
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 21px;
+  margin-left: 0px;
+  margin-bottom: 0px;
+}
+
+
+.department .ant-tabs .ant-tabs-tab + .ant-tabs-tab {
+  width: 100% !important;
+  padding: 0 12px;
+}
+
+
+:where(.css-dev-only-do-not-override-4fk4bg).ant-divider-horizontal.ant-divider-with-text{
+  margin-left: .7rem;
+}
+
+.sftp-checkbox{
+  padding: 2rem 0rem 2rem 1.5rem;
+  font-weight: 500;
+}
+
+:where(.css-dev-only-do-not-override-4fk4bg).ant-checkbox-wrapper{
+  padding: 1rem 0rem 1rem 1rem;
+}
